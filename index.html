@@ -6,9 +6,13 @@
 <title>Mimi Hutchinson, AICP</title>
 <meta name="description" content="Mimi Hutchinson, AICP, is a doctoral student in Community and Regional Planning at UT Austin researching transportation, housing, and health.">
 <link rel="stylesheet" href="style.css">
+<script>try{if(localStorage.theme==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
 </head>
 <body>
 <div class="page">
+<button class="toggle" type="button" aria-label="Light mode" aria-pressed="false" title="Switch between dark and light">
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path class="moon" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/><g class="sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></g></svg>
+</button>
 <header>
   <div class="frame"><img class="photo" src="images/headshot.jpg" alt="Mimi Hutchinson smiling outdoors in front of greenery"></div>
   <div><h1>Mimi Hutchinson, AICP</h1>
@@ -76,5 +80,18 @@
 </main>
 <footer>© Mimi Hutchinson, 2026</footer>
 </div>
+<script>
+{
+  const root = document.documentElement, btn = document.querySelector(".toggle");
+  const show = () => btn.setAttribute("aria-pressed", root.dataset.theme === "light");
+  btn.addEventListener("click", () => {
+    const light = root.dataset.theme !== "light";
+    if (light) root.dataset.theme = "light"; else delete root.dataset.theme;
+    try { localStorage.theme = light ? "light" : "dark"; } catch (e) {}
+    show();
+  });
+  show();
+}
+</script>
 </body>
 </html>

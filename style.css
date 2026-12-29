@@ -1,31 +1,40 @@
-/* --a is the purple used for titles and links; --line is the thin divider lines. */
+/* Colors: --a is the purple, --link is the green for every link, --line is the thin dividers.
+   Dark mode is the default (:root); the [data-theme=light] line holds the light mode versions. */
 @font-face{font-family:"Lora";src:url(fonts/Lora.woff2) format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
 @font-face{font-family:"Lora";src:url(fonts/Lora-Italic.woff2) format("woff2");font-weight:400 700;font-style:italic;font-display:swap}
 @font-face{font-family:"Source Sans 3";src:url(fonts/SourceSans3.woff2) format("woff2");font-weight:200 900;font-style:normal;font-display:swap}
 
-*{box-sizing:border-box;min-width:0}html{color-scheme:light}
-:root{--a:#6320ee;--line:#cfc4f0}
-body{margin:0;background:#fff;color:#1d1a26;font:17px/1.55 "Source Sans 3","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}html{color-scheme:dark}html[data-theme=light]{color-scheme:light}
+:root{--a:#bda4ff;--link:#3dea94;--line:#443a61;--bg:#17131f;--ink:#ece8f4;--soft:#b3abc4}
+[data-theme=light]{--a:#6320ee;--link:#00824a;--line:#cfc4f0;--bg:#fff;--ink:#1d1a26;--soft:#5d5869}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3","Helvetica Neue",Arial,sans-serif}
 .page{max-width:900px;margin:auto;padding:40px 24px 32px}
 h1,h2{font-family:Lora,Georgia,serif;font-weight:400;color:var(--a);line-height:1.2;margin:0}
 h1{font-size:39px;letter-spacing:-.035em}h2{font-size:24px;font-style:italic;letter-spacing:-.01em;margin-bottom:12px}
 p{margin:0 0 .8em}
-a,summary{color:var(--a)}a{text-underline-offset:3px;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}
+a{color:var(--link)}summary{color:var(--a)}a{text-underline-offset:3px;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}
 a:focus-visible,summary:focus-visible{outline:2px solid var(--a);outline-offset:3px}
 .frame{flex:none;width:156px;height:156px}
 .photo{width:100%;height:100%;border-radius:50%;display:block;transition:transform .25s ease}.photo:hover{transform:scale(1.12)}
 header{display:flex;align-items:center;gap:18px;margin-bottom:22px}
 .place{display:flex;align-items:center;gap:5px;margin:5px 0 1px}.mail{display:inline-block}
 nav{display:flex;flex-wrap:wrap;gap:0 18px}nav a{padding:3px 0;font-weight:600}
-section{margin-top:22px;border-top:1px solid var(--line);padding-top:18px}
+section{margin-top:24px;border-top:1px solid var(--line);padding-top:24px}
 ul{list-style:none;margin:0;padding:0}li{margin-bottom:11px}.dated li{display:grid}
 .dated li span:first-child{font:italic 16px/1.65 Lora,Georgia,serif;color:var(--a)}
-summary{cursor:pointer;font-weight:600;padding:5px 0;margin-bottom:6px}
-footer{margin-top:28px;font-size:14px;color:#5d5869}
+summary{cursor:pointer;font-weight:600;width:fit-content}details[open] summary{margin-bottom:11px}
+footer{margin-top:28px;font-size:14px;color:var(--soft)}
 @media(min-width:760px){header{display:grid;grid-template-columns:172px 1fr;gap:40px}.bio,footer{margin-left:212px}
 section{display:grid;grid-template-columns:172px 1fr;gap:0 40px}section>h2{grid-row:1/3}section>ul,section>details,section>p{grid-column:2}.dated li{grid-template-columns:124px 1fr;gap:0 16px}}
 
 .research>ul+p{margin-top:10px}
 @media(min-width:760px){.research .dated li{grid-template-columns:124px 1fr}}
-@media(max-width:759px){.frame{width:100px;height:100px}h1{font-size:27px}.page{padding-top:26px}.mail{font-size:16px}}
+.bio>p:last-child,section>:last-child,section>:last-child>li:last-child,details li:last-child{margin-bottom:0}
+.page{position:relative}
+.toggle{position:absolute;top:34px;right:14px;width:44px;height:44px;padding:11px;border:0;background:none;color:var(--a);cursor:pointer;border-radius:50%}
+.toggle svg{display:block;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.toggle:focus-visible{outline:2px solid var(--a)}
+.moon,[data-theme=light] .sun{display:none}[data-theme=light] .moon{display:inline}
+@media(max-width:759px){.frame{width:100px;height:100px}h1{font-size:27px}.page{padding-top:26px}.mail{font-size:16px}.page{padding-top:52px}.toggle{top:6px;right:12px}}
+@media(max-width:400px){h1{font-size:24px}nav{gap:0 14px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
